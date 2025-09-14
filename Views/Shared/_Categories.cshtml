@@ -1,0 +1,14 @@
+﻿@{ 
+    ProductDBContext dBContext = new ProductDBContext();
+    List<Category> Listcategories = dBContext.Categories.ToList();
+}
+
+<div style="font-family:Arial">
+    <h2>Categories</h2>
+    <ul>
+        @foreach (var item in Listcategories)
+            {
+                <li>@Html.ActionLink(item.CatName, "Index", "Product", new { categoryId = item.Id }, null) </li>
+            }
+    </ul>
+</div>

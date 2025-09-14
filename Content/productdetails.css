@@ -1,0 +1,42 @@
+﻿.product-details {
+    display: flex;
+    background-color: #2B7A78;
+    padding: 50px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.view-product img {
+    width: 100%;
+    height: auto;
+}
+
+.product-information {
+    padding-left: 20px;
+}
+
+    .product-information h2 {
+        color: #fff;
+    }
+
+    .product-information span {
+        display: flex;
+        align-items: center;
+    }
+
+    .product-information .btn {
+        background-color: #2B7A78;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+
+        .product-information .btn:hover {
+            background-color: #3A9A9F;
+        }
+
+    .product-information .share {
+        margin-top: 20px;
+    }

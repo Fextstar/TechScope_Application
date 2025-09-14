@@ -1,0 +1,81 @@
+﻿@model IEnumerable<TechScope_Application.Models.Product_Category>
+@using TechScope_Application.Models;
+
+@{
+    ViewBag.Title = "Products";
+    Layout = "~/Views/Shared/_TechSopeLayout.cshtml";
+}
+
+
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-3">
+                @Html.Partial("_Sidebar")
+            </div>
+
+            <div class="col-sm-9 padding-right">
+                <div class="features_items">
+                    <!--features_items-->
+                    <h2 class="title text-center">Features Items</h2>
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-sm-4">
+                            <div class="product-image-wrapper">
+                                <div class="single-products">
+                                    <div class="productinfo text-center">
+                                        <img src="@Url.Content($"~/images/Products/{item.ProId}.png")" alt="@Html.Encode(item.ProName)" class="img-responsive" style="width:350px; height:250px; object-fit:cover;" />
+                                        <h2>@item.ProPrice₫</h2>
+                                        <p>@item.ProName</p>
+                                        <p><b>Category:</b> @item.CatName</p>
+                                        <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProId })" class="btn btn-default add-to-cart">
+                                            <i class="fa fa-shopping-cart"></i>Add to cart
+                                        </a>
+                                    </div>
+                                    <div class="product-overlay">
+                                        <a href="@Url.Action("ProductDetails", "Products", new { id = item.ProId })">
+                                            <div class="overlay-content">
+                                                <h2>@item.ProPrice₫</h2>
+                                                <p>@item.ProName</p>
+                                                <p><b>Category:</b> @item.CatName</p>
+                                                <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProId })" class="btn btn-default add-to-cart">
+                                                    <i class="fa fa-shopping-cart"></i>Add to cart
+                                                </a>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="choose">
+                                    <ul class="nav nav-pills nav-justified">
+                                        <li>
+                                            <a href="@Url.Action("AddToWishlist", "Wishlist", new { id = item.ProId })">
+                                                <i class="fa fa-plus-square"></i>Add to wishlist
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("AddToCompare", "Compare", new { id = item.ProId })">
+                                                <i class="fa fa-plus-square"></i>Add to compare
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+                    <ul class="pagination">
+                        <li class="active"><a href="">1</a></li>
+                        <li><a href="">2</a></li>
+                        <li><a href="">3</a></li>
+                        <li><a href="">»</a></li>
+                    </ul>
+                </div><!--features_items-->
+            </div>
+        </div>
+    </div>
+</section>
+
+

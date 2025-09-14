@@ -1,0 +1,55 @@
+﻿@model TechScope_Application.Models.Product_Category
+@{
+    ViewBag.Title = "Product Details";
+    Layout = "~/Views/Shared/_TechSopeLayout.cshtml";
+}
+
+
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-3">
+                @Html.Partial("_Sidebar")
+            </div>
+
+            <div class="product-details">
+                <div class="col-sm-5">
+                    <div class="view-product">
+                        <img src="@Url.Content("~/images/Products/" + Model.ProId + ".png")" alt="@Model.ProName" width="350" height="250" />
+                        <h3>ZOOM</h3>
+                    </div>
+                </div>
+                <div class="col-sm-7">
+                    <div class="product-information">
+                        <img src="~/images/product-details/new.jpg" class="newarrival" alt="" />
+                        <!-- Hiển thị tên sản phẩm -->
+                        <h2>@Model.ProName</h2>
+                        <h2>@Model.ProPrice₫</h2>
+                        <p>Web ID: @Model.ProId</p>
+                        <img src="~/images/product-details/rating.png" alt="" />
+                        <span>
+                            <span>@Model.ProPrice₫</span>
+                            <label>Quantity:</label>
+                            <input type="text" value="1" />
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProId })" class="btn btn-default add-to-cart">
+                                <i class="fa fa-shopping-cart"></i>Add to cart
+                            </a>
+                        </span>
+                        <p><b>Availability:</b> In Stock</p>
+                        <p><b>Condition:</b> New</p>
+                        <p><b>Brand:</b> @Model.CatName</p>
+                        <a href=""><img src="~/images/product-details/share.png" class="share img-responsive" alt="" /></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add the button here -->
+            <div class="back-to-products">
+                @Html.ActionLink("Back to Products", "Index", "Products", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+</section>
+
+
